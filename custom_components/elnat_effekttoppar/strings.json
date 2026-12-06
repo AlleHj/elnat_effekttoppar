@@ -1,0 +1,134 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Configure Grid Peak Tracker (VEAB)",
+        "description": "Select your power sensor and configure the tariff rules (pre-filled with Växjö Energi's seasonal model).",
+        "data": {
+          "name": "Name",
+          "source_entity": "Power sensor (W or kW)",
+          "active_months": "Active tariff months",
+          "active_weekdays": "Active weekdays",
+          "exclude_holidays": "Exclude Swedish public holidays and holiday eves",
+          "day_start_hour": "Active window start hour (0–23)",
+          "day_end_hour": "Active window end hour (1–24)",
+          "peaks_count": "Number of monthly peaks to average",
+          "one_peak_per_day": "Maximum 1 billable peak per day",
+          "interval_minutes": "Measurement interval"
+        },
+        "data_description": {
+          "name": "Display name for this peak tracker instance.",
+          "source_entity": "Real-time power sensor reporting grid import in W or kW.",
+          "active_months": "Months when the grid capacity fee applies (VEAB default: Nov–Mar).",
+          "active_weekdays": "Days of the week included in the tariff (VEAB default: Mon–Fri).",
+          "exclude_holidays": "Excludes official Swedish public holidays as well as Christmas Eve, New Year's Eve, and Midsummer Eve.",
+          "day_start_hour": "First hour included in the valid tariff window (default 7 = 07:00).",
+          "day_end_hour": "Hour when the valid tariff window ends (default 20 = 20:00).",
+          "peaks_count": "How many top peaks per month are averaged (VEAB default: 3).",
+          "one_peak_per_day": "Ensures at most one peak per calendar day counts toward the monthly average.",
+          "interval_minutes": "Clock integration period (60 minutes hourly or 15 minutes quarterly)."
+        }
+      }
+    },
+    "error": {
+      "invalid_hour_range": "End hour must be strictly greater than start hour.",
+      "entity_not_found": "Selected power sensor could not be found."
+    },
+    "abort": {
+      "already_configured": "This power sensor is already configured."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Grid Peak Tariff Settings",
+        "description": "Adjust tariff rules. Stored historical slots will be re-evaluated immediately.",
+        "data": {
+          "source_entity": "Power sensor (W or kW)",
+          "active_months": "Active tariff months",
+          "active_weekdays": "Active weekdays",
+          "exclude_holidays": "Exclude Swedish public holidays and holiday eves",
+          "day_start_hour": "Active window start hour (0–23)",
+          "day_end_hour": "Active window end hour (1–24)",
+          "peaks_count": "Number of monthly peaks to average",
+          "one_peak_per_day": "Maximum 1 billable peak per day",
+          "interval_minutes": "Measurement interval"
+        },
+        "data_description": {
+          "source_entity": "Real-time power sensor reporting grid import in W or kW.",
+          "active_months": "Months when the grid capacity fee applies (VEAB default: Nov–Mar).",
+          "active_weekdays": "Days of the week included in the tariff (VEAB default: Mon–Fri).",
+          "exclude_holidays": "Excludes official Swedish public holidays as well as Christmas Eve, New Year's Eve, and Midsummer Eve.",
+          "day_start_hour": "First hour included in the valid tariff window (default 7 = 07:00).",
+          "day_end_hour": "Hour when the valid tariff window ends (default 20 = 20:00).",
+          "peaks_count": "How many top peaks per month are averaged (VEAB default: 3).",
+          "one_peak_per_day": "Ensures at most one peak per calendar day counts toward the monthly average.",
+          "interval_minutes": "Clock integration period (60 minutes hourly or 15 minutes quarterly)."
+        }
+      }
+    },
+    "error": {
+      "invalid_hour_range": "End hour must be strictly greater than start hour."
+    }
+  },
+  "selector": {
+    "active_months": {
+      "options": {
+        "1": "January",
+        "2": "February",
+        "3": "March",
+        "4": "April",
+        "5": "May",
+        "6": "June",
+        "7": "July",
+        "8": "August",
+        "9": "September",
+        "10": "October",
+        "11": "November",
+        "12": "December"
+      }
+    },
+    "active_weekdays": {
+      "options": {
+        "0": "Monday",
+        "1": "Tuesday",
+        "2": "Wednesday",
+        "3": "Thursday",
+        "4": "Friday",
+        "5": "Saturday",
+        "6": "Sunday"
+      }
+    },
+    "interval_minutes": {
+      "options": {
+        "60": "60 minutes (Hourly average)",
+        "15": "15 minutes (Quarterly average)"
+      }
+    }
+  },
+  "entity": {
+    "sensor": {
+      "monthly_average": {
+        "name": "Monthly peak average"
+      },
+      "monthly_peak_1": {
+        "name": "Monthly peak #1"
+      },
+      "monthly_peak_2": {
+        "name": "Monthly peak #2"
+      },
+      "monthly_peak_3": {
+        "name": "Monthly peak #3"
+      },
+      "daily_peak": {
+        "name": "Daily peak"
+      },
+      "weekly_peak": {
+        "name": "Weekly peak"
+      },
+      "previous_month_average": {
+        "name": "Previous month average"
+      }
+    }
+  }
+}

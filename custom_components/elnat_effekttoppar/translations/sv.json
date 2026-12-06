@@ -1,0 +1,134 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Konfigurera Elnät Effekttoppar (VEAB)",
+        "description": "Välj din effektsensor och ställ in tariffreglerna (förifyllt med Växjö Energis säsongsmodell).",
+        "data": {
+          "name": "Namn",
+          "source_entity": "Effektsensor (W eller kW)",
+          "active_months": "Aktiva tariffmånader",
+          "active_weekdays": "Aktiva veckodagar",
+          "exclude_holidays": "Exkludera svenska helgdagar och helgdagsaftnar",
+          "day_start_hour": "Starttimme för aktivt fönster (0–23)",
+          "day_end_hour": "Sluttimme för aktivt fönster (1–24)",
+          "peaks_count": "Antal månadstoppar i medelvärdet",
+          "one_peak_per_day": "Max 1 debiterbar topp per dygn",
+          "interval_minutes": "Mätperiod"
+        },
+        "data_description": {
+          "name": "Visningsnamn för denna mätinstans.",
+          "source_entity": "Realtidssensor som mäter uttag ur elnätet i W eller kW.",
+          "active_months": "Månader då effektavgiften tillämpas (VEAB standard: nov–mars).",
+          "active_weekdays": "Veckodagar som ingår i tariffen (VEAB standard: mån–fre).",
+          "exclude_holidays": "Exkluderar röda dagar samt julafton, nyårsafton och midsommarafton på vardagar.",
+          "day_start_hour": "Första klocktimmen som räknas (standard 7 = kl. 07:00).",
+          "day_end_hour": "Klockslag då det aktiva fönstret slutar (standard 20 = kl. 20:00).",
+          "peaks_count": "Hur många av månadens högsta toppar som snittas (VEAB standard: 3).",
+          "one_peak_per_day": "Säkerställer att högst en topp per kalenderdygn kan ingå i månadssnittet.",
+          "interval_minutes": "Klockintervall för medeleffekt (60 minuter timmedel eller 15 minuter kvartsmedel)."
+        }
+      }
+    },
+    "error": {
+      "invalid_hour_range": "Sluttimmen måste vara strikt större än starttimmen.",
+      "entity_not_found": "Vald effektsensor kunde inte hittas."
+    },
+    "abort": {
+      "already_configured": "Den här effektsensorn är redan konfigurerad."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Inställningar för effekttariff",
+        "description": "Justera tariffreglerna. Befintlig sparad historik omutvärderas direkt mot de nya reglerna.",
+        "data": {
+          "source_entity": "Effektsensor (W eller kW)",
+          "active_months": "Aktiva tariffmånader",
+          "active_weekdays": "Aktiva veckodagar",
+          "exclude_holidays": "Exkludera svenska helgdagar och helgdagsaftnar",
+          "day_start_hour": "Starttimme för aktivt fönster (0–23)",
+          "day_end_hour": "Sluttimme för aktivt fönster (1–24)",
+          "peaks_count": "Antal månadstoppar i medelvärdet",
+          "one_peak_per_day": "Max 1 debiterbar topp per dygn",
+          "interval_minutes": "Mätperiod"
+        },
+        "data_description": {
+          "source_entity": "Realtidssensor som mäter uttag ur elnätet i W eller kW.",
+          "active_months": "Månader då effektavgiften tillämpas (VEAB standard: nov–mars).",
+          "active_weekdays": "Veckodagar som ingår i tariffen (VEAB standard: mån–fre).",
+          "exclude_holidays": "Exkluderar röda dagar samt julafton, nyårsafton och midsommarafton på vardagar.",
+          "day_start_hour": "Första klocktimmen som räknas (standard 7 = kl. 07:00).",
+          "day_end_hour": "Klockslag då det aktiva fönstret slutar (standard 20 = kl. 20:00).",
+          "peaks_count": "Hur många av månadens högsta toppar som snittas (VEAB standard: 3).",
+          "one_peak_per_day": "Säkerställer att högst en topp per kalenderdygn kan ingå i månadssnittet.",
+          "interval_minutes": "Klockintervall för medeleffekt (60 minuter timmedel eller 15 minuter kvartsmedel)."
+        }
+      }
+    },
+    "error": {
+      "invalid_hour_range": "Sluttimmen måste vara strikt större än starttimmen."
+    }
+  },
+  "selector": {
+    "active_months": {
+      "options": {
+        "1": "Januari",
+        "2": "Februari",
+        "3": "Mars",
+        "4": "April",
+        "5": "Maj",
+        "6": "Juni",
+        "7": "Juli",
+        "8": "Augusti",
+        "9": "September",
+        "10": "Oktober",
+        "11": "November",
+        "12": "December"
+      }
+    },
+    "active_weekdays": {
+      "options": {
+        "0": "Måndag",
+        "1": "Tisdag",
+        "2": "Onsdag",
+        "3": "Torsdag",
+        "4": "Fredag",
+        "5": "Lördag",
+        "6": "Söndag"
+      }
+    },
+    "interval_minutes": {
+      "options": {
+        "60": "60 minuter (Timmedeleffekt)",
+        "15": "15 minuter (Kvartsmedeleffekt)"
+      }
+    }
+  },
+  "entity": {
+    "sensor": {
+      "monthly_average": {
+        "name": "Månadens effektmedeltal"
+      },
+      "monthly_peak_1": {
+        "name": "Månadstopp #1"
+      },
+      "monthly_peak_2": {
+        "name": "Månadstopp #2"
+      },
+      "monthly_peak_3": {
+        "name": "Månadstopp #3"
+      },
+      "daily_peak": {
+        "name": "Dagens effekttopp"
+      },
+      "weekly_peak": {
+        "name": "Veckans effekttopp"
+      },
+      "previous_month_average": {
+        "name": "Föregående månads medeltal"
+      }
+    }
+  }
+}
