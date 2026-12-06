@@ -16,7 +16,6 @@ from homeassistant.const import (
 )
 from homeassistant.core import HomeAssistant, State
 from homeassistant.util import dt as dt_util
-from pytest_homeassistant_custom_component.common import MockConfigEntry
 
 from custom_components.elnat_effekttoppar.const import (
     CONF_ACTIVE_MONTHS,
@@ -35,6 +34,7 @@ from custom_components.elnat_effekttoppar.coordinator import (
     ElnatEffekttopparCoordinator,
     parse_power_state_to_kw,
 )
+from tests.helpers import MockConfigEntry
 
 STOCKHOLM_TZ = ZoneInfo("Europe/Stockholm")
 

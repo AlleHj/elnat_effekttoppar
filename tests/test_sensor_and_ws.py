@@ -11,8 +11,6 @@ from homeassistant.const import ATTR_UNIT_OF_MEASUREMENT, UnitOfPower
 from homeassistant.core import HomeAssistant
 from homeassistant.helpers import entity_registry as er
 from homeassistant.util import dt as dt_util
-from pytest_homeassistant_custom_component.common import MockConfigEntry
-from pytest_homeassistant_custom_component.typing import WebSocketGenerator
 
 from custom_components.elnat_effekttoppar.const import (
     CONF_ACTIVE_MONTHS,
@@ -27,6 +25,7 @@ from custom_components.elnat_effekttoppar.const import (
     CONF_SOURCE_ENTITY,
     DOMAIN,
 )
+from tests.helpers import MockConfigEntry, WebSocketGenerator
 
 STOCKHOLM_TZ = ZoneInfo("Europe/Stockholm")
 

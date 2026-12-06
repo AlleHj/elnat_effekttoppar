@@ -1,21 +1,23 @@
-# Version: 2026-12-06 - Gemensamma pytest-fixturer med nolltolerans mot utfasningsvarningar
+# Version: 2026-12-06 - Gemensamma pytest-fixturer kompatibla med både ha-venv och .venv/CI
 """Gemensamma pytest-fixturer för enhets- och integrationstester av elnat_effekttoppar."""
 
 from __future__ import annotations
 
-import importlib.util
 import logging
 from collections.abc import Generator
+from pathlib import Path
 from unittest.mock import patch
 
 import pytest
 from homeassistant.util import dt as dt_util
 
-# Stöd både pytest_homeassistant (HA Core) och pytest_homeassistant_custom_component (CI)
-if importlib.util.find_spec("pytest_homeassistant_custom_component") is not None:
-    pytest_plugins = "pytest_homeassistant_custom_component"
-elif importlib.util.find_spec("pytest_homeassistant") is not None:
-    pytest_plugins = "pytest_homeassistant"
+from tests.helpers import HAS_PHA, HAS_PHCC
+
+REPO_ROOT = Path(__file__).resolve().parents[1]
+
+pytest_plugins: str = (
+    "pytest_homeassistant_custom_component" if HAS_PHCC else "pytest_homeassistant"
+)
 
 DEPRECATION_MARKERS: tuple[str, ...] = (
     "Detected that custom integration",
@@ -29,6 +31,21 @@ def pytest_configure(config: pytest.Config) -> None:
         "filterwarnings",
         "ignore::DeprecationWarning:homeassistant.*",
     )
+    config.addinivalue_line(
+        "filterwarnings",
+        "ignore:It is recommended to use web\\.(AppKey|RequestKey) instances for keys:UserWarning:homeassistant.*",
+    )
+
+
+if HAS_PHA and not HAS_PHCC:
+
+    @pytest.fixture
+    def hass_config_dir(tmp_path: Path) -> str:
+        """Pekar HA Cores testkatalog på en isolerad temp-mapp med custom_components symlänkad."""
+        (tmp_path / "custom_components").symlink_to(
+            REPO_ROOT / "custom_components", target_is_directory=True
+        )
+        return str(tmp_path)
 
 
 @pytest.fixture(autouse=True)
@@ -41,9 +58,11 @@ def restore_default_timezone() -> Generator[None]:
 
 @pytest.fixture(autouse=True)
 def auto_enable_custom_integrations(
-    enable_custom_integrations: None,
+    request: pytest.FixtureRequest,
 ) -> Generator[None]:
-    """Aktiverar inläsning av custom_components under samtliga tester."""
+    """Aktiverar custom_components automatiskt i alla tester som använder hass-fixturen."""
+    if "hass" in request.fixturenames:
+        request.getfixturevalue("enable_custom_integrations")
     yield
 
 
