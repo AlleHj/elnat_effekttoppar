@@ -6,7 +6,12 @@ from __future__ import annotations
 from pathlib import Path
 from unittest.mock import AsyncMock, MagicMock, patch
 
-from homeassistant.components.lovelace import LOVELACE_DATA, MODE_STORAGE, MODE_YAML
+from homeassistant.components.lovelace import (
+    LOVELACE_DATA,
+    MODE_STORAGE,
+    MODE_YAML,
+    LovelaceData,
+)
 from homeassistant.components.lovelace.resources import ResourceStorageCollection
 from homeassistant.core import HomeAssistant
 
@@ -55,10 +60,12 @@ async def test_lovelace_storage_create_and_version_update(hass: HomeAssistant) -
     mock_resources.async_create_item = AsyncMock()
     mock_resources.async_update_item = AsyncMock()
 
-    mock_lovelace = MagicMock()
-    mock_lovelace.resource_mode = MODE_STORAGE
-    mock_lovelace.resources = mock_resources
-    hass.data[LOVELACE_DATA] = mock_lovelace
+    hass.data[LOVELACE_DATA] = LovelaceData(
+        resource_mode=MODE_STORAGE,
+        dashboards={},
+        resources=mock_resources,
+        yaml_dashboards={},
+    )
 
     hass.data.pop(DATA_FRONTEND_REGISTERED, None)
     await async_register_frontend_card(hass)
@@ -90,9 +97,12 @@ async def test_lovelace_storage_create_and_version_update(hass: HomeAssistant) -
 
 async def test_lovelace_yaml_mode_fallback(hass: HomeAssistant) -> None:
     """Verifierar reservregistrering via add_extra_js_url när Lovelace körs i YAML-läge."""
-    mock_lovelace = MagicMock()
-    mock_lovelace.resource_mode = MODE_YAML
-    hass.data[LOVELACE_DATA] = mock_lovelace
+    hass.data[LOVELACE_DATA] = LovelaceData(
+        resource_mode=MODE_YAML,
+        dashboards={},
+        resources=MagicMock(),
+        yaml_dashboards={},
+    )
     hass.data.pop(DATA_FRONTEND_REGISTERED, None)
 
     with patch(

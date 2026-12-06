@@ -6,7 +6,6 @@ from __future__ import annotations
 from homeassistant import config_entries
 from homeassistant.core import HomeAssistant
 from homeassistant.data_entry_flow import FlowResultType
-from pytest_homeassistant_custom_component.common import MockConfigEntry
 
 from custom_components.elnat_effekttoppar.const import (
     CONF_ACTIVE_MONTHS,
@@ -23,6 +22,7 @@ from custom_components.elnat_effekttoppar.const import (
     DEFAULT_ACTIVE_WEEKDAYS,
     DOMAIN,
 )
+from tests.helpers import MockConfigEntry
 
 
 async def test_config_flow_veab_defaults_and_duplicate_abort(
