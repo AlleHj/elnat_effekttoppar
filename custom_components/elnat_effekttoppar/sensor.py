@@ -13,7 +13,7 @@ from homeassistant.components.sensor import (
 )
 from homeassistant.const import UnitOfPower
 from homeassistant.core import HomeAssistant, callback
-from homeassistant.helpers.device_registry import DeviceEntryType, DeviceInfo
+from homeassistant.helpers.device_registry import DeviceInfo
 from homeassistant.helpers.entity_platform import AddConfigEntryEntitiesCallback
 
 from . import ElnatEffekttopparConfigEntry
@@ -75,7 +75,6 @@ class ElnatEffekttopparBaseSensor(RestoreSensor):
             name=entry.title,
             manufacturer="Växjö Energi (VEAB-modell)",
             model="Effekttoppsmätare",
-            entry_type=DeviceEntryType.SERVICE,
             sw_version=VERSION,
         )
 

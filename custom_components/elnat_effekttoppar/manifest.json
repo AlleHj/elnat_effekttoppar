@@ -11,7 +11,7 @@
     "websocket_api"
   ],
   "documentation": "https://github.com/AlleHj/elnat_effekttoppar",
-  "integration_type": "helper",
+  "integration_type": "device",
   "iot_class": "calculated",
   "issue_tracker": "https://github.com/AlleHj/elnat_effekttoppar/issues",
   "loggers": [

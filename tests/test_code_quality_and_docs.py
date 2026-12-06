@@ -63,6 +63,7 @@ def test_readme_license_manifest_and_hacs_metadata() -> None:
     manifest = json.loads((COMPONENT_DIR / "manifest.json").read_text(encoding="utf-8"))
     assert "categories" not in manifest
     assert manifest["domain"] == DOMAIN
+    assert manifest["integration_type"] == "device"
     assert "holidays>=0.40" in manifest["requirements"]
     version = manifest["version"]
 
